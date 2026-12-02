@@ -1,0 +1,42 @@
+{
+  "prNumber": 6,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "performance",
+          "description": "Synchronous file I/O blocks event loop",
+          "file": "src/agents/test-coverage-analyzer.ts",
+          "line": 65,
+          "suggestion": "Use async file operations (fs.promises or readFile with callback)"
+        }
+      ],
+      "summary": "Found 1 performance issue: blocking I/O operation"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "coverage",
+          "description": "File I/O operations lack test coverage",
+          "file": "src/agents/test-coverage-analyzer.ts",
+          "suggestion": "Mock file system in tests or use fs/promises for async testing"
+        }
+      ],
+      "summary": "Found 1 coverage gap: file I/O operations untested"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [],
+      "summary": "No refactoring recommendations beyond performance improvements needed for I/O."
+    }
+  ],
+  "aggregatedSummary": "PR #6 Analysis Summary:\n\n⚠ Code Quality: PERFORMANCE ISSUE\n  - Synchronous file I/O blocks event loop\n  - Convert to async operations (fs.promises)\n\n⚠ Test Coverage: COVERAGE GAP\n  - File I/O operations not tested\n  - Add tests with mocked file system\n\nOverall Risk Level: MEDIUM\nRecommendation: REQUEST CHANGES - Convert synchronous I/O to async before merge.",
+  "timestamp": "2026-12-02T07:45:00Z"
+}

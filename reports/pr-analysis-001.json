@@ -1,0 +1,64 @@
+{
+  "prNumber": 1,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "style",
+          "description": "Inconsistent indentation in orchestrator.ts",
+          "file": "src/orchestrator.ts",
+          "line": 45,
+          "suggestion": "Use consistent 2-space indentation throughout the file"
+        },
+        {
+          "severity": "low",
+          "category": "best-practice",
+          "description": "Missing error handling in MCP server connection",
+          "file": "src/config/mcp-servers.ts",
+          "line": 23,
+          "suggestion": "Add try-catch block around server initialization"
+        }
+      ],
+      "summary": "Found 2 code quality issues: 1 medium (inconsistent indentation), 1 low (missing error handling)"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "coverage",
+          "description": "Missing test coverage for orchestrator.analyzePullRequest method",
+          "file": "src/orchestrator.ts",
+          "suggestion": "Add unit tests for PR analysis workflow including error cases"
+        },
+        {
+          "severity": "medium",
+          "category": "edge-case",
+          "description": "No tests for empty PR files scenario",
+          "suggestion": "Add test case for PRs with no changed files"
+        }
+      ],
+      "summary": "Found 2 test coverage gaps: 1 high (main PR analysis function), 1 medium (edge cases)"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "duplication",
+          "description": "Similar error handling logic in three agent definitions",
+          "file": "src/agents/",
+          "suggestion": "Extract common error handling to a shared utility function"
+        }
+      ],
+      "summary": "Found 1 refactoring opportunity: extract duplicate error handling code"
+    }
+  ],
+  "aggregatedSummary": "PR #1 Analysis Summary:\n\n✓ Code Quality: 2 issues found (1 medium, 1 low)\n  - Inconsistent indentation needs fixing\n  - Error handling should be improved\n\n✓ Test Coverage: 2 gaps identified (1 high, 1 medium)\n  - Critical: Add tests for main PR analysis workflow\n  - Add edge case tests for empty PR scenarios\n\n✓ Refactoring: 1 opportunity found\n  - Extract duplicate error handling logic to utility\n\nOverall Risk Level: MEDIUM\nRecommendation: Address high-priority test coverage gaps before merging.",
+  "timestamp": "2026-12-02T07:40:00Z"
+}

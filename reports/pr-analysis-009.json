@@ -1,0 +1,42 @@
+{
+  "prNumber": 9,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "style",
+          "description": "Unused import statement",
+          "file": "src/agents/refactoring-suggester.ts",
+          "line": 5,
+          "suggestion": "Remove unused import of 'unused' module"
+        }
+      ],
+      "summary": "Found 1 minor style issue: unused import"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [],
+      "summary": "Test coverage is comprehensive with good edge case coverage."
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "maintainability",
+          "description": "Similar pattern repeated in three agent files",
+          "file": "src/agents/",
+          "suggestion": "Extract common agent pattern to base class or utility"
+        }
+      ],
+      "summary": "Found 1 opportunity: extract common agent pattern"
+    }
+  ],
+  "aggregatedSummary": "PR #9 Analysis Summary:\n\n✓ Code Quality: MINOR ISSUES\n  - Remove 1 unused import\n  - Otherwise clean code\n\n✓ Test Coverage: EXCELLENT\n  - Comprehensive test coverage\n  - Good edge case handling\n\n✓ Refactoring: OPTIONAL\n  - Extract common agent pattern for DRY principle\n  - Would reduce code duplication\n\nOverall Risk Level: LOW\nRecommendation: APPROVED - Ready to merge. Only minor cleanup needed.",
+  "timestamp": "2026-12-02T07:48:00Z"
+}

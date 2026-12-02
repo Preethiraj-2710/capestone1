@@ -1,0 +1,34 @@
+{
+  "prNumber": 3,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [],
+      "summary": "No code quality issues detected. Code follows best practices and style guidelines."
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "coverage",
+          "description": "Minor coverage gap in error recovery path",
+          "file": "src/agents/code-quality-analyzer.ts",
+          "line": 78,
+          "suggestion": "Add test for agent retry mechanism"
+        }
+      ],
+      "summary": "Found 1 minor test coverage gap in error recovery path"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [],
+      "summary": "No refactoring recommendations. Code architecture is well-designed and maintainable."
+    }
+  ],
+  "aggregatedSummary": "PR #3 Analysis Summary:\n\n✓ Code Quality: EXCELLENT\n  - No issues found\n  - Code follows all best practices\n\n✓ Test Coverage: GOOD\n  - Minor suggestion to cover error recovery path\n  - Overall coverage is solid\n\n✓ Refactoring: NOT NEEDED\n  - Architecture is well-designed\n  - Code is maintainable\n\nOverall Risk Level: LOW\nRecommendation: APPROVED - Ready to merge. Excellent code quality.",
+  "timestamp": "2026-12-02T07:42:00Z"
+}

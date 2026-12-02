@@ -1,0 +1,59 @@
+{
+  "prNumber": 2,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "security",
+          "description": "API key passed as function parameter instead of environment variable",
+          "file": "src/index.ts",
+          "line": 12,
+          "suggestion": "Use process.env.ANTHROPIC_API_KEY instead of passing as parameter"
+        },
+        {
+          "severity": "high",
+          "category": "bug",
+          "description": "Missing null check for orchestrator result",
+          "file": "src/index.ts",
+          "line": 25,
+          "suggestion": "Add null/undefined check before accessing result properties"
+        }
+      ],
+      "summary": "Found 2 critical code quality issues: 1 security vulnerability, 1 potential bug"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "coverage",
+          "description": "Main entry point (src/index.ts) has no test coverage",
+          "file": "src/index.ts",
+          "suggestion": "Add integration tests for the main entry point"
+        }
+      ],
+      "summary": "Found 1 critical test gap: main entry point untested"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "readability",
+          "description": "Long function in example-usage.ts could be split into smaller functions",
+          "file": "src/example-usage.ts",
+          "line": 50,
+          "suggestion": "Break down into separate functions for setup, analysis, and reporting"
+        }
+      ],
+      "summary": "Found 1 refactoring opportunity: improve function readability"
+    }
+  ],
+  "aggregatedSummary": "PR #2 Analysis Summary:\n\n⚠ Code Quality: CRITICAL ISSUES FOUND\n  - SECURITY: API key management vulnerability - must use environment variables\n  - HIGH: Missing null checks could cause runtime errors\n\n⚠ Test Coverage: HIGH-PRIORITY GAPS\n  - Main entry point completely untested\n  - Add integration tests before merge\n\n✓ Refactoring: 1 improvement opportunity\n  - Split long functions in example usage\n\nOverall Risk Level: CRITICAL\nRecommendation: DO NOT MERGE - Security vulnerability and missing null checks must be fixed immediately.",
+  "timestamp": "2026-12-02T07:41:00Z"
+}

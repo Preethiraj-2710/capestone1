@@ -1,0 +1,50 @@
+{
+  "prNumber": 8,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "security",
+          "description": "SQL-like injection vulnerability in query construction",
+          "file": "src/config/mcp-servers.ts",
+          "line": 38,
+          "suggestion": "Use parameterized queries and proper input validation"
+        }
+      ],
+      "summary": "Found 1 critical security vulnerability"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "critical",
+          "category": "security",
+          "description": "Security vulnerability not covered by any tests",
+          "file": "src/config/mcp-servers.ts",
+          "suggestion": "Add security tests for input validation"
+        }
+      ],
+      "summary": "Found 1 critical gap: security vulnerability untested"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "security",
+          "description": "Query construction logic should be in separate secure module",
+          "file": "src/config/mcp-servers.ts",
+          "suggestion": "Extract to dedicated security-focused module with validation"
+        }
+      ],
+      "summary": "Found 1 critical refactoring need: secure query handling"
+    }
+  ],
+  "aggregatedSummary": "PR #8 Analysis Summary:\n\n🔴 CRITICAL SECURITY ISSUES DETECTED\n  - SQL-like injection vulnerability in query construction\n  - Must use parameterized queries and input validation\n  - Vulnerability is not tested\n  - Should be in separate secure module\n\nOverall Risk Level: CRITICAL\nRecommendation: DO NOT MERGE - Critical security vulnerability must be fixed immediately. Requires security review before any merge.",
+  "timestamp": "2026-12-02T07:47:00Z"
+}

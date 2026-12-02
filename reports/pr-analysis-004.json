@@ -1,0 +1,50 @@
+{
+  "prNumber": 4,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "high",
+          "category": "bug",
+          "description": "Infinite loop in agent retry logic",
+          "file": "src/agents/orchestrator.ts",
+          "line": 112,
+          "suggestion": "Add maximum retry limit or timeout mechanism"
+        }
+      ],
+      "summary": "Found 1 critical bug: potential infinite loop in retry logic"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "coverage",
+          "description": "Retry logic lacks test coverage",
+          "file": "src/agents/orchestrator.ts",
+          "suggestion": "Add tests for max retry limit and timeout scenarios"
+        }
+      ],
+      "summary": "Found 1 coverage gap: retry mechanism needs test coverage"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "complexity",
+          "description": "orchestrator.ts is too complex (cyclomatic complexity > 15)",
+          "file": "src/agents/orchestrator.ts",
+          "suggestion": "Break down into smaller, more focused functions"
+        }
+      ],
+      "summary": "Found 1 complexity issue: file is too complex to maintain easily"
+    }
+  ],
+  "aggregatedSummary": "PR #4 Analysis Summary:\n\n⚠ Code Quality: HIGH-PRIORITY BUG\n  - Infinite loop in retry logic - must be fixed\n  - Add retry limits and timeout mechanisms\n\n⚠ Test Coverage: COVERAGE NEEDED\n  - Retry logic must have test coverage\n  - Add timeout and max-retry tests\n\n⚠ Refactoring: COMPLEXITY ISSUE\n  - orchestrator.ts exceeds acceptable complexity\n  - Needs refactoring to split responsibilities\n\nOverall Risk Level: HIGH\nRecommendation: REQUEST CHANGES - Fix infinite loop bug and reduce complexity before merge.",
+  "timestamp": "2026-12-02T07:43:00Z"
+}

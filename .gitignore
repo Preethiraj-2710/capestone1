@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Testing
+coverage/
+.nyc_output/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Cache
+.cache/
+.npm/
+
+# Coverage
+.coverage
+
+# Claude Code
+.claude/
+.claude.json*
+
+# System files
+.bash_history
+.bashrc
+.profile
+.gitconfig
+.local/
+.config/
+.dbclient/
+.ssh/
+.voc/
+.npm/
+.cache/
+
+# Project specific
+py3.10-exercises/

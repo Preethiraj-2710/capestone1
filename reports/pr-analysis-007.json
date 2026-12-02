@@ -1,0 +1,42 @@
+{
+  "prNumber": 7,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [],
+      "summary": "Code quality analysis shows clean, well-written code with no issues detected."
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "coverage",
+          "description": "Some edge cases in type validation not covered",
+          "file": "src/types/index.ts",
+          "line": 45,
+          "suggestion": "Add tests for boundary values and type edge cases"
+        }
+      ],
+      "summary": "Found 1 minor coverage gap in type validation edge cases"
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "readability",
+          "description": "Type definitions could benefit from inline documentation",
+          "file": "src/types/index.ts",
+          "suggestion": "Add JSDoc comments to complex type definitions"
+        }
+      ],
+      "summary": "Found 1 improvement: document complex types"
+    }
+  ],
+  "aggregatedSummary": "PR #7 Analysis Summary:\n\n✓ Code Quality: EXCELLENT\n  - No issues found\n  - Clean implementation\n\n✓ Test Coverage: GOOD\n  - Minor suggestion for edge case tests\n  - Overall coverage is solid\n\n✓ Refactoring: OPTIONAL\n  - Add documentation to complex types\n  - Would improve maintainability\n\nOverall Risk Level: LOW\nRecommendation: APPROVED - Ready to merge.",
+  "timestamp": "2026-12-02T07:46:00Z"
+}

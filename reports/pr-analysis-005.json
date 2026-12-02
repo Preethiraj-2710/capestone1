@@ -1,0 +1,42 @@
+{
+  "prNumber": 5,
+  "owner": "anthropics",
+  "repo": "claude-code",
+  "status": "success",
+  "results": [
+    {
+      "agent": "code-quality-analyzer",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "style",
+          "description": "Missing JSDoc comments on public methods",
+          "file": "src/orchestrator.ts",
+          "line": 20,
+          "suggestion": "Add JSDoc comments for API documentation"
+        }
+      ],
+      "summary": "Found 1 style issue: missing documentation comments"
+    },
+    {
+      "agent": "test-coverage-analyzer",
+      "findings": [],
+      "summary": "Test coverage is comprehensive and all code paths are well-tested."
+    },
+    {
+      "agent": "refactoring-suggester",
+      "findings": [
+        {
+          "severity": "low",
+          "category": "maintainability",
+          "description": "Config validation could be extracted to separate module",
+          "file": "src/config/orchestrator-config.ts",
+          "suggestion": "Create src/validators/config-validator.ts module"
+        }
+      ],
+      "summary": "Found 1 minor opportunity: extract config validation logic"
+    }
+  ],
+  "aggregatedSummary": "PR #5 Analysis Summary:\n\n✓ Code Quality: MINOR ISSUES\n  - Add JSDoc comments for better documentation\n  - Overall code quality is good\n\n✓ Test Coverage: EXCELLENT\n  - Comprehensive test coverage\n  - All code paths tested\n\n✓ Refactoring: OPTIONAL IMPROVEMENT\n  - Consider extracting config validation to separate module\n  - Would improve maintainability\n\nOverall Risk Level: LOW\nRecommendation: APPROVED with minor comments on documentation.",
+  "timestamp": "2026-12-02T07:44:00Z"
+}
